@@ -1,0 +1,627 @@
+/* =============================================================
+   令和のステップ採用 LP  -  reiwa-step.css
+   ・全スタイルはルート .reiwa-step-lp 配下にスコープ
+   ・全クラスに接頭辞 reiwa-step- を付与（既存テーマと非干渉）
+   ・WordPress 子テーマへそのまま enqueue 可能
+   ============================================================= */
+
+/* ---- 変数（ルートにスコープして他テーマへ漏らさない）---- */
+.reiwa-step-lp{
+  --rs-black:#111418;
+  --rs-ink:#1d2430;
+  --rs-gray:#5b6472;
+  --rs-gray-light:#8a94a3;
+  --rs-line:#e8ebef;
+  --rs-bg:#ffffff;
+  --rs-bg-soft:#f6f7f9;
+  --rs-bg-soft2:#f0f2f5;
+  --rs-red:#e60028;
+  --rs-red-dark:#c10022;
+  --rs-red-soft:#fff1f3;
+  --rs-ig-grad:linear-gradient(45deg,#feda75 0%,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5 100%);
+  --rs-radius:16px;
+  --rs-radius-lg:24px;
+  --rs-shadow-sm:0 2px 10px rgba(20,30,50,.06);
+  --rs-shadow:0 10px 30px rgba(20,30,50,.08);
+  --rs-shadow-lg:0 24px 60px rgba(20,30,50,.14);
+  --rs-maxw:1180px;
+
+  color:var(--rs-ink);
+  background:var(--rs-bg);
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;
+  line-height:1.85;
+  font-size:16px;
+  letter-spacing:.01em;
+  font-feature-settings:"palt";
+  -webkit-text-size-adjust:100%;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* ---- 局所リセット（LP内部のみ）---- */
+.reiwa-step-lp *,
+.reiwa-step-lp *::before,
+.reiwa-step-lp *::after{box-sizing:border-box}
+.reiwa-step-lp h1,.reiwa-step-lp h2,.reiwa-step-lp h3,.reiwa-step-lp h4,
+.reiwa-step-lp p,.reiwa-step-lp ul,.reiwa-step-lp figure,.reiwa-step-lp blockquote{margin:0;padding:0}
+.reiwa-step-lp ul{list-style:none}
+.reiwa-step-lp img{max-width:100%;display:block;height:auto}
+.reiwa-step-lp a:not(.reiwa-step-btn){color:inherit;text-decoration:none}
+.reiwa-step-lp a.reiwa-step-btn{text-decoration:none}
+.reiwa-step-lp strong{font-weight:700}
+.reiwa-step-lp button{font-family:inherit}
+
+/* スクロール余白（固定ヘッダー分） */
+html:has(.reiwa-step-lp){scroll-behavior:smooth}
+.reiwa-step-lp [id]{scroll-margin-top:86px}
+
+/* ---- レイアウト共通 ---- */
+.reiwa-step-wrap{max-width:var(--rs-maxw);margin:0 auto;padding:0 24px}
+.reiwa-step-section{position:relative}
+.reiwa-step-section--pad{padding:clamp(64px,9vw,120px) 0}
+.reiwa-step-section--soft{background:var(--rs-bg-soft)}
+.reiwa-step-center{text-align:center}
+
+/* ---- タイポグラフィ ---- */
+.reiwa-step-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;
+  color:var(--rs-red);background:var(--rs-red-soft);
+  padding:7px 16px;border-radius:999px;margin-bottom:22px;
+}
+.reiwa-step-eyebrow--ig{color:#fff;background:var(--rs-ig-grad)}
+.reiwa-step-eyebrow--dark{color:#fff;background:var(--rs-black)}
+.reiwa-step-title{
+  font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.45;
+  letter-spacing:.01em;color:var(--rs-black);
+}
+.reiwa-step-subtitle{font-size:clamp(17px,2.2vw,21px);font-weight:700;color:var(--rs-red);margin-top:14px}
+.reiwa-step-lead{font-size:clamp(15px,1.7vw,17px);color:var(--rs-gray);margin-top:22px;max-width:760px}
+.reiwa-step-center .reiwa-step-lead{margin-left:auto;margin-right:auto}
+.reiwa-step-note{font-size:12.5px;color:var(--rs-gray-light);line-height:1.75}
+
+/* ---- ボタン ---- */
+.reiwa-step-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:700;font-size:16px;line-height:1;padding:18px 34px;border-radius:999px;
+  cursor:pointer;border:none;white-space:nowrap;
+  transition:transform .18s ease,box-shadow .18s ease,background .2s ease;
+}
+.reiwa-step-btn--red{background:var(--rs-red);color:#fff;box-shadow:0 8px 22px rgba(230,0,40,.28)}
+.reiwa-step-btn--red:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(230,0,40,.38);background:var(--rs-red-dark)}
+.reiwa-step-btn--ghost{background:#fff;color:var(--rs-black);border:1.5px solid var(--rs-line)}
+.reiwa-step-btn--ghost:hover{transform:translateY(-3px);box-shadow:var(--rs-shadow);border-color:var(--rs-black)}
+.reiwa-step-btn--white{background:#fff;color:var(--rs-red)}
+.reiwa-step-btn--white:hover{transform:translateY(-3px);box-shadow:var(--rs-shadow-lg)}
+.reiwa-step-btn--line{background:#06C755;color:#fff}
+.reiwa-step-btn--line:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(6,199,85,.4);background:#05b34c}
+.reiwa-step-btn--outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.75)}
+.reiwa-step-btn--outline:hover{transform:translateY(-3px);background:rgba(255,255,255,.14);border-color:#fff}
+.reiwa-step-btn--lg{padding:22px 48px;font-size:18px}
+
+/* ---- ヘッダー ---- */
+.reiwa-step-header{
+  position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--rs-line);
+}
+.reiwa-step-header__inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.reiwa-step-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:var(--rs-black);letter-spacing:.02em}
+.reiwa-step-brand-mark{
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;background:var(--rs-ig-grad);
+  display:grid;place-items:center;color:#fff;font-size:14px;font-weight:900;
+}
+.reiwa-step-nav{display:flex;align-items:center;gap:26px}
+.reiwa-step-nav a{font-size:14.5px;font-weight:500;color:var(--rs-ink);transition:color .15s}
+.reiwa-step-nav a:hover{color:var(--rs-red)}
+.reiwa-step-header .reiwa-step-btn{padding:13px 22px;font-size:14.5px}
+.reiwa-step-header-ctas{display:flex;align-items:center;gap:10px}
+.reiwa-step-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.reiwa-step-hamburger span{width:24px;height:2px;background:var(--rs-black);border-radius:2px;transition:.25s}
+.reiwa-step-hamburger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.reiwa-step-hamburger.is-open span:nth-child(2){opacity:0}
+.reiwa-step-hamburger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---- ヒーロー ---- */
+.reiwa-step-hero{
+  padding:clamp(48px,7vw,84px) 0 clamp(56px,7vw,90px);
+  background:
+    radial-gradient(1100px 500px at 85% -5%,rgba(214,41,118,.07),transparent 60%),
+    radial-gradient(900px 500px at -10% 20%,rgba(230,0,40,.05),transparent 55%),#fff;
+}
+.reiwa-step-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,64px);align-items:center}
+.reiwa-step-hero-kicker{
+  display:inline-block;font-weight:900;font-size:clamp(15px,2vw,18px);color:#fff;
+  background:var(--rs-black);padding:8px 18px;border-radius:10px;transform:rotate(-1.5deg);margin-bottom:24px;
+}
+.reiwa-step-hero-title{font-size:clamp(34px,5.6vw,60px);font-weight:900;line-height:1.18;color:var(--rs-black);letter-spacing:.005em}
+.reiwa-step-hero-title .reiwa-step-accent{color:var(--rs-red)}
+.reiwa-step-hero-sub{font-size:clamp(16px,2.1vw,20px);font-weight:700;color:var(--rs-ink);margin-top:22px}
+.reiwa-step-hero-msg{font-size:clamp(14.5px,1.7vw,16.5px);color:var(--rs-gray);margin-top:20px}
+.reiwa-step-hero-msg .reiwa-step-hero-big{display:block;font-size:clamp(18px,2.4vw,23px);font-weight:800;color:var(--rs-black);margin-bottom:10px;line-height:1.6}
+.reiwa-step-hero-brandname{
+  display:inline-block;margin-top:14px;font-weight:900;font-size:clamp(20px,2.6vw,26px);
+  background:var(--rs-ig-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.reiwa-step-hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.reiwa-step-hero-foot{margin-top:26px;font-size:13.5px;color:var(--rs-gray-light);line-height:1.8;border-left:3px solid var(--rs-line);padding-left:14px}
+
+.reiwa-step-hero-visual{position:relative}
+.reiwa-step-phone{background:#fff;border-radius:30px;border:1px solid var(--rs-line);box-shadow:var(--rs-shadow-lg);padding:14px;max-width:330px;margin:0 auto;position:relative}
+.reiwa-step-phone-top{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 12px}
+.reiwa-step-phone-top .reiwa-step-phone-dot{width:60px;height:6px;background:var(--rs-bg-soft2);border-radius:99px;margin:0 auto}
+.reiwa-step-flow{display:flex;flex-direction:column}
+.reiwa-step-flow-step{display:flex;align-items:center;gap:12px;background:var(--rs-bg-soft);border:1px solid var(--rs-line);border-radius:14px;padding:13px 15px}
+.reiwa-step-flow-step .reiwa-step-flow-n{width:30px;height:30px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;background:var(--rs-black)}
+.reiwa-step-flow-step:first-child .reiwa-step-flow-n{background:var(--rs-ig-grad)}
+.reiwa-step-flow-step:last-child .reiwa-step-flow-n{background:var(--rs-red)}
+.reiwa-step-flow-step .reiwa-step-flow-t{font-weight:700;font-size:14px;color:var(--rs-ink);line-height:1.4}
+.reiwa-step-flow-arrow{height:18px;display:grid;place-items:center;color:var(--rs-gray-light)}
+.reiwa-step-flow-arrow svg{width:16px;height:16px}
+.reiwa-step-hero-badges{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.reiwa-step-chip{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--rs-gray);background:#fff;border:1px solid var(--rs-line);padding:7px 12px;border-radius:99px;box-shadow:var(--rs-shadow-sm)}
+
+/* ヒーロー：ホップ・ステップ・ジャンプ */
+.reiwa-step-hsj-intro{text-align:center;font-size:13px;font-weight:700;color:var(--rs-gray);margin-bottom:20px}
+.reiwa-step-hsj{display:flex;align-items:flex-end;gap:10px;max-width:400px;margin:0 auto}
+.reiwa-step-hsj-item{flex:1;border-radius:16px;padding:18px 8px;text-align:center;position:relative;box-shadow:var(--rs-shadow-sm);border:1px solid var(--rs-line);background:#fff}
+.reiwa-step-hsj-item--step{padding-top:42px;background:var(--rs-bg-soft)}
+.reiwa-step-hsj-item--jump{padding-top:64px;background:var(--rs-ig-grad);border:none;box-shadow:var(--rs-shadow)}
+.reiwa-step-hsj-tag{display:block;font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--rs-red)}
+.reiwa-step-hsj-item--jump .reiwa-step-hsj-tag{color:#fff}
+.reiwa-step-hsj-emp{display:block;font-size:11px;font-weight:700;color:var(--rs-gray);margin-top:10px}
+.reiwa-step-hsj-item--jump .reiwa-step-hsj-emp{color:rgba(255,255,255,.92)}
+.reiwa-step-hsj-title{display:block;font-size:13px;font-weight:900;color:var(--rs-black);margin-top:3px;line-height:1.4}
+.reiwa-step-hsj-item--jump .reiwa-step-hsj-title{color:#fff}
+.reiwa-step-hsj-fig{position:absolute;top:-42px;left:50%;transform:translateX(-50%);width:44px;height:auto}
+.reiwa-step-hsj-cap{text-align:center;margin:18px auto 0;font-size:12.5px;color:var(--rs-gray);font-weight:700;max-width:360px}
+.reiwa-step-hero-illust{width:100%;height:auto;display:block;border-radius:16px}
+
+/* サービス要約（ひとことで＋3ステップ） */
+.reiwa-step-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.reiwa-step-ov{background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius-lg);padding:32px 26px;box-shadow:var(--rs-shadow-sm);text-align:center;position:relative;transition:transform .2s,box-shadow .2s}
+.reiwa-step-ov:hover{transform:translateY(-4px);box-shadow:var(--rs-shadow)}
+.reiwa-step-ov-num{width:48px;height:48px;margin:0 auto 16px;border-radius:50%;background:var(--rs-ig-grad);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+.reiwa-step-ov-label{font-size:20px;font-weight:900;color:var(--rs-black);margin-bottom:10px}
+.reiwa-step-ov-desc{font-size:14px;color:var(--rs-gray);margin-bottom:16px;line-height:1.7}
+.reiwa-step-ov-means{font-size:12px;font-weight:700;color:var(--rs-red);background:var(--rs-red-soft);border-radius:12px;padding:10px 14px;display:block;line-height:1.6}
+.reiwa-step-ov:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:26px;height:26px;transform:translateY(-50%);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a94a3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");z-index:2}
+
+/* ---- 文章ブロック ---- */
+.reiwa-step-prose p{margin-top:18px;color:var(--rs-gray)}
+.reiwa-step-prose p:first-child{margin-top:0}
+.reiwa-step-quote{margin-top:26px;font-size:clamp(19px,2.6vw,26px);font-weight:900;color:var(--rs-black);line-height:1.6;border-left:5px solid var(--rs-red);padding-left:18px}
+
+/* ---- 2カラム / カード ---- */
+.reiwa-step-split{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.reiwa-step-card{background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius-lg);padding:clamp(24px,3vw,34px);box-shadow:var(--rs-shadow-sm)}
+.reiwa-step-card-title{font-weight:900;font-size:17px;color:var(--rs-black);margin-bottom:22px}
+
+/* ---- 棒グラフ ---- */
+.reiwa-step-bar-row{margin-bottom:20px}
+.reiwa-step-bar-row:last-child{margin-bottom:0}
+.reiwa-step-bar-label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;color:var(--rs-ink);margin-bottom:8px;gap:12px}
+.reiwa-step-bar-label .reiwa-step-pct{font-weight:900;font-size:20px;color:var(--rs-red);white-space:nowrap}
+.reiwa-step-bar-track{height:14px;background:var(--rs-bg-soft2);border-radius:99px;overflow:hidden}
+.reiwa-step-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rs-red),#ff5a78);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.reiwa-step-bar-fill--gr{background:var(--rs-ig-grad)}
+.reiwa-step-bar-fill--male{background:#aeb6c2}
+/* 男女比較バー */
+.reiwa-step-bargrp{margin-bottom:18px}
+.reiwa-step-bargrp:last-of-type{margin-bottom:0}
+.reiwa-step-bargrp-title{font-size:13.5px;font-weight:700;color:var(--rs-ink);margin-bottom:8px}
+.reiwa-step-barline{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.reiwa-step-barline:last-child{margin-bottom:0}
+.reiwa-step-barline .reiwa-step-glabel{font-size:11.5px;font-weight:700;color:var(--rs-gray);width:30px;flex:0 0 auto}
+.reiwa-step-barline .reiwa-step-bar-track{flex:1}
+.reiwa-step-barline .reiwa-step-bnum{font-size:14px;font-weight:900;width:46px;flex:0 0 auto;text-align:right}
+.reiwa-step-barline .reiwa-step-bnum--m{color:var(--rs-gray)}
+.reiwa-step-barline .reiwa-step-bnum--f{color:var(--rs-red)}
+.reiwa-step-legend{display:flex;gap:16px;font-size:11.5px;font-weight:700;color:var(--rs-gray);margin-bottom:16px}
+.reiwa-step-legend span{display:flex;align-items:center;gap:6px}
+.reiwa-step-legend i{width:14px;height:8px;border-radius:99px;display:inline-block}
+.reiwa-step-legend i.m{background:#aeb6c2}
+.reiwa-step-legend i.f{background:var(--rs-red)}
+.reiwa-step-card-callout{margin-top:18px;background:var(--rs-red-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;font-weight:700;color:var(--rs-red-dark,#c10022);line-height:1.6}
+.reiwa-step-bignum{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.reiwa-step-bignum .reiwa-step-num{font-size:clamp(34px,6vw,52px);font-weight:900;line-height:1;background:var(--rs-ig-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reiwa-step-bignum .reiwa-step-unit{font-size:18px;font-weight:800;color:var(--rs-ink)}
+.reiwa-step-source{font-size:11.5px;color:var(--rs-gray-light);margin-top:16px}
+.reiwa-step-summary{margin-top:34px;background:var(--rs-black);color:#fff;border-radius:var(--rs-radius-lg);padding:clamp(26px,4vw,40px)}
+.reiwa-step-summary p{color:rgba(255,255,255,.78);font-size:15.5px}
+.reiwa-step-summary .reiwa-step-summary-big{color:#fff;font-weight:900;font-size:clamp(18px,2.5vw,22px);display:block;margin-bottom:10px;line-height:1.6}
+
+/* ---- ミニチップ ---- */
+.reiwa-step-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}
+.reiwa-step-mini-chip{background:var(--rs-bg-soft);border:1px solid var(--rs-line);border-radius:12px;padding:14px 16px;font-weight:700;font-size:14.5px;color:var(--rs-ink);text-align:center}
+
+/* ---- 3カード（理由）---- */
+.reiwa-step-cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.reiwa-step-rcard{background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius-lg);padding:32px 28px;box-shadow:var(--rs-shadow-sm);transition:transform .2s,box-shadow .2s}
+.reiwa-step-rcard:hover{transform:translateY(-4px);box-shadow:var(--rs-shadow)}
+.reiwa-step-rnum{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;background:var(--rs-red);margin-bottom:18px}
+.reiwa-step-rcard h3{font-size:18.5px;font-weight:900;color:var(--rs-black);line-height:1.5;margin-bottom:14px}
+.reiwa-step-rcard p{font-size:14.5px;color:var(--rs-gray);margin-top:12px}
+.reiwa-step-rcard p:first-of-type{margin-top:0}
+
+/* ---- チェックリスト ---- */
+.reiwa-step-ticks{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.reiwa-step-ticks li{position:relative;padding-left:26px;font-size:14.5px;color:var(--rs-ink)}
+.reiwa-step-ticks li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--rs-red-soft)}
+.reiwa-step-ticks li::after{content:"";position:absolute;left:5px;top:11px;width:5px;height:8px;border-right:2px solid var(--rs-red);border-bottom:2px solid var(--rs-red);transform:rotate(40deg)}
+
+/* ---- パネル ---- */
+.reiwa-step-panel{background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius-lg);padding:clamp(28px,4vw,44px);box-shadow:var(--rs-shadow-sm);margin-top:40px}
+
+/* ---- 5ステップ ---- */
+.reiwa-step-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:48px;position:relative}
+.reiwa-step-step{background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius);padding:24px 18px;text-align:center;position:relative;box-shadow:var(--rs-shadow-sm);transition:transform .2s,box-shadow .2s}
+.reiwa-step-step:hover{transform:translateY(-4px);box-shadow:var(--rs-shadow)}
+.reiwa-step-step-badge{font-weight:900;font-size:12px;letter-spacing:.1em;color:var(--rs-red);margin-bottom:14px}
+.reiwa-step-step-icon{width:54px;height:54px;margin:0 auto 16px;border-radius:15px;background:var(--rs-red-soft);display:grid;place-items:center}
+.reiwa-step-step-icon svg{width:28px;height:28px;stroke:var(--rs-red);fill:none}
+.reiwa-step-step h3{font-size:15px;font-weight:900;color:var(--rs-black);line-height:1.5;margin-bottom:10px}
+.reiwa-step-step p{font-size:13px;color:var(--rs-gray);line-height:1.7}
+.reiwa-step-step-arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);z-index:2;color:var(--rs-gray-light)}
+.reiwa-step-step:last-child .reiwa-step-step-arrow{display:none}
+.reiwa-step-step-extra{margin-top:32px;background:var(--rs-bg-soft);border-radius:var(--rs-radius-lg);padding:clamp(24px,3vw,36px)}
+.reiwa-step-step-extra .reiwa-step-step-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;margin-bottom:20px}
+.reiwa-step-step-extra .reiwa-step-step-grid div{display:flex;gap:10px;font-size:14.5px;color:var(--rs-ink);font-weight:600}
+.reiwa-step-step-extra .reiwa-step-step-grid div::before{content:"→";color:var(--rs-red);font-weight:900}
+.reiwa-step-goal{background:var(--rs-black);color:#fff;border-radius:14px;padding:22px 26px;font-size:15px;line-height:1.8}
+
+/* ---- 共感セクション ---- */
+.reiwa-step-feeling{background:var(--rs-black);color:#fff;border-radius:var(--rs-radius-lg);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.reiwa-step-feeling-photo{min-height:360px;background:linear-gradient(135deg,rgba(214,41,118,.5),rgba(79,91,213,.4)),var(--rs-bg-soft2);position:relative;display:grid;place-items:center;color:rgba(255,255,255,.7)}
+.reiwa-step-feeling-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reiwa-step-ph-note{font-size:13px;font-weight:600;text-align:center;padding:20px;line-height:1.7}
+.reiwa-step-feeling-body{padding:clamp(32px,4vw,52px)}
+.reiwa-step-feeling-body .reiwa-step-eyebrow{background:rgba(255,255,255,.12);color:#fff}
+.reiwa-step-feeling-body h2{font-size:clamp(22px,3vw,32px);font-weight:900;line-height:1.5;margin-bottom:24px}
+.reiwa-step-feeling-quotes{display:flex;flex-direction:column;gap:16px;margin:24px 0}
+.reiwa-step-feeling-quotes blockquote{font-size:clamp(16px,2vw,19px);font-weight:800;line-height:1.6;padding-left:18px;border-left:4px solid;border-image:var(--rs-ig-grad) 1}
+.reiwa-step-feeling-body p{color:rgba(255,255,255,.75);font-size:15px}
+
+/* ---- 代表プロフィール ---- */
+.reiwa-step-profile{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,4vw,48px);align-items:center;margin-top:44px;background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius-lg);padding:clamp(24px,3vw,40px);box-shadow:var(--rs-shadow-sm)}
+.reiwa-step-profile-photo{border-radius:var(--rs-radius);overflow:hidden;background:linear-gradient(135deg,#f0f2f5,#e8ebef);min-height:320px;display:grid;place-items:center;position:relative}
+.reiwa-step-profile-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reiwa-step-profile-role{font-size:13px;color:var(--rs-gray);font-weight:700}
+.reiwa-step-profile-name{font-size:clamp(24px,3vw,30px);font-weight:900;color:var(--rs-black);margin:4px 0 18px}
+.reiwa-step-profile-text p{font-size:14.5px;color:var(--rs-gray);margin-top:14px}
+.reiwa-step-profile-text p:first-child{margin-top:0}
+
+/* ---- 働く人の声 ---- */
+.reiwa-step-voice{display:grid;grid-template-columns:220px 1fr;gap:clamp(24px,4vw,44px);align-items:center;margin-top:44px;background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius-lg);padding:clamp(28px,4vw,48px);box-shadow:var(--rs-shadow-sm)}
+.reiwa-step-voice-photo{border-radius:50%;overflow:hidden;width:180px;height:180px;margin:0 auto;background:linear-gradient(135deg,#f0f2f5,#e8ebef);display:grid;place-items:center;position:relative;text-align:center}
+.reiwa-step-voice-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reiwa-step-voice-quote{font-size:clamp(17px,2.2vw,21px);font-weight:800;color:var(--rs-black);line-height:1.7;border-left:4px solid;border-image:var(--rs-ig-grad) 1;padding-left:20px}
+.reiwa-step-voice-meta{margin-top:18px;font-size:13.5px;color:var(--rs-gray);font-weight:700}
+
+/* ---- 会社の歩み（タイムライン）---- */
+.reiwa-step-history{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:48px;position:relative}
+.reiwa-step-history::before{content:"";position:absolute;left:9%;right:9%;top:96px;height:2px;background:linear-gradient(90deg,rgba(230,0,40,.2),var(--rs-red) 30%,var(--rs-red) 70%,rgba(230,0,40,.2));z-index:0}
+.reiwa-step-history-item{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.reiwa-step-history-icon{width:64px;height:64px;border-radius:50%;background:var(--rs-red-soft);display:grid;place-items:center;margin-bottom:18px}
+.reiwa-step-history-icon svg{width:30px;height:30px;stroke:var(--rs-red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reiwa-step-history-num{width:30px;height:30px;border-radius:50%;background:var(--rs-red);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 0 0 4px #fff}
+.reiwa-step-history-date{font-size:clamp(16px,1.9vw,20px);font-weight:900;color:var(--rs-red);margin-bottom:10px;white-space:nowrap}
+.reiwa-step-history-desc{font-size:12.5px;color:var(--rs-ink);line-height:1.7}
+.reiwa-step-strength{margin-top:52px;text-align:center}
+.reiwa-step-strength-title{font-size:clamp(18px,2.4vw,22px);font-weight:900;color:var(--rs-black);position:relative;display:inline-block;padding:0 18px}
+.reiwa-step-strength-title::before,.reiwa-step-strength-title::after{content:"";position:absolute;top:50%;width:40px;height:2px;background:var(--rs-red)}
+.reiwa-step-strength-title::before{right:100%}
+.reiwa-step-strength-title::after{left:100%}
+.reiwa-step-strength-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0}
+.reiwa-step-strength-pills span{border:1.5px solid var(--rs-red);color:var(--rs-red);font-weight:800;font-size:14px;padding:10px 22px;border-radius:999px}
+.reiwa-step-strength-note{color:var(--rs-gray);font-weight:700;font-size:14.5px;max-width:720px;margin:0 auto}
+
+/* ---- 初期設計リスト ---- */
+.reiwa-step-design-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.reiwa-step-design-list .reiwa-step-design-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--rs-line);border-radius:12px;padding:14px 16px}
+.reiwa-step-design-list .reiwa-step-design-ic{width:24px;height:24px;flex:0 0 auto;border-radius:7px;background:var(--rs-red-soft);display:grid;place-items:center;margin-top:2px}
+.reiwa-step-design-list .reiwa-step-design-ic::after{content:"";width:6px;height:10px;border-right:2px solid var(--rs-red);border-bottom:2px solid var(--rs-red);transform:rotate(40deg)}
+.reiwa-step-design-list span{font-size:14.5px;color:var(--rs-ink);font-weight:600}
+
+/* ---- 問題リスト ---- */
+.reiwa-step-problems{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+.reiwa-step-problems li{display:flex;gap:12px;align-items:flex-start;background:var(--rs-red-soft);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--rs-ink);font-weight:600}
+.reiwa-step-problems li::before{content:"✕";color:var(--rs-red);font-weight:900;flex:0 0 auto}
+.reiwa-step-callout{margin-top:26px;background:var(--rs-black);color:#fff;border-radius:var(--rs-radius-lg);padding:clamp(26px,4vw,40px);font-size:16px;line-height:1.9}
+.reiwa-step-subcard{background:var(--rs-bg-soft);border:1px solid var(--rs-line);border-radius:var(--rs-radius);padding:24px 26px;margin-top:24px}
+.reiwa-step-subcard h3{font-size:16px;font-weight:900;margin-bottom:12px;color:var(--rs-black)}
+.reiwa-step-subcard p{font-size:14.5px;color:var(--rs-gray)}
+
+/* ---- チャネルカード ---- */
+.reiwa-step-channels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.reiwa-step-channel{background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius-lg);padding:28px 26px;box-shadow:var(--rs-shadow-sm);transition:transform .2s,box-shadow .2s}
+.reiwa-step-channel:hover{transform:translateY(-4px);box-shadow:var(--rs-shadow)}
+.reiwa-step-channel-logo{height:34px;margin-bottom:18px;display:flex;align-items:center}
+.reiwa-step-channel-logo svg{height:32px;width:auto}
+.reiwa-step-channel h3{font-size:18px;font-weight:900;color:var(--rs-black);margin-bottom:12px}
+.reiwa-step-channel p{font-size:14.5px;color:var(--rs-gray)}
+.reiwa-step-channel .reiwa-step-tag{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;color:var(--rs-gray);background:var(--rs-bg-soft);padding:5px 12px;border-radius:99px}
+
+/* ---- 動画 ---- */
+.reiwa-step-videos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.reiwa-step-video h3{font-size:18px;font-weight:900;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.reiwa-step-vframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--rs-radius);overflow:hidden;background:var(--rs-black);box-shadow:var(--rs-shadow)}
+.reiwa-step-vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reiwa-step-vframe .reiwa-step-vph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:rgba(255,255,255,.85);background:linear-gradient(135deg,#1a1a1a,#2b2b2b)}
+.reiwa-step-vframe .reiwa-step-vplay{width:68px;height:48px;background:#ff0000;border-radius:14px;display:grid;place-items:center}
+.reiwa-step-vframe .reiwa-step-vplay::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:4px}
+.reiwa-step-vframe .reiwa-step-vph small{font-size:12px}
+.reiwa-step-video ul{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.reiwa-step-video ul li{position:relative;padding-left:20px;font-size:14px;color:var(--rs-ink)}
+.reiwa-step-video ul li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--rs-red)}
+.reiwa-step-video-note{margin-top:30px;background:var(--rs-bg-soft);border-radius:var(--rs-radius);padding:22px 26px;font-size:14.5px;color:var(--rs-gray);line-height:1.9}
+.reiwa-step-video-note b{color:var(--rs-black)}
+
+/* ---- 導入事例 ---- */
+.reiwa-step-case{background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius-lg);box-shadow:var(--rs-shadow-sm);overflow:hidden;margin-top:32px;display:grid;grid-template-columns:0.95fr 1.05fr}
+.reiwa-step-case-img{background:var(--rs-bg-soft2);min-height:300px;position:relative;display:grid;place-items:center;border-right:1px solid var(--rs-line)}
+.reiwa-step-case-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reiwa-step-case-img .reiwa-step-ph{text-align:center;color:var(--rs-gray-light);font-size:13px;font-weight:600;padding:24px;line-height:1.8}
+.reiwa-step-case-body{padding:clamp(26px,3.5vw,40px)}
+.reiwa-step-case-tag{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--rs-black);padding:6px 14px;border-radius:99px;margin-bottom:14px}
+.reiwa-step-case-body h3{font-size:clamp(19px,2.4vw,24px);font-weight:900;color:var(--rs-black);line-height:1.5;margin-bottom:22px}
+.reiwa-step-ba{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-bottom:20px}
+.reiwa-step-ba-box{border-radius:14px;padding:16px 18px}
+.reiwa-step-ba-box--before{background:var(--rs-bg-soft);border:1px solid var(--rs-line)}
+.reiwa-step-ba-box--after{background:var(--rs-red-soft);border:1px solid #ffd5dd}
+.reiwa-step-ba-box .reiwa-step-ba-h{font-size:12px;font-weight:900;letter-spacing:.06em;margin-bottom:10px}
+.reiwa-step-ba-box--before .reiwa-step-ba-h{color:var(--rs-gray)}
+.reiwa-step-ba-box--after .reiwa-step-ba-h{color:var(--rs-red)}
+.reiwa-step-ba-box ul{display:flex;flex-direction:column;gap:6px}
+.reiwa-step-ba-box ul li{font-size:13px;color:var(--rs-ink);line-height:1.6;padding-left:14px;position:relative}
+.reiwa-step-ba-box ul li::before{content:"・";position:absolute;left:0;color:var(--rs-gray-light)}
+.reiwa-step-ba-arrow{display:grid;place-items:center;color:var(--rs-red)}
+.reiwa-step-kpi{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.reiwa-step-kpi .reiwa-step-k{flex:1 1 120px;background:var(--rs-black);color:#fff;border-radius:14px;padding:16px;text-align:center}
+.reiwa-step-kpi .reiwa-step-k-v{font-size:clamp(24px,3.5vw,34px);font-weight:900;line-height:1.1}
+.reiwa-step-kpi .reiwa-step-k-v .reiwa-step-g{background:var(--rs-ig-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reiwa-step-kpi .reiwa-step-k-l{font-size:11.5px;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.5}
+.reiwa-step-impl{margin-top:8px}
+.reiwa-step-impl .reiwa-step-impl-h{font-size:12.5px;font-weight:900;color:var(--rs-gray);margin-bottom:10px}
+.reiwa-step-impl .reiwa-step-chips{display:flex;flex-wrap:wrap;gap:7px}
+.reiwa-step-impl .reiwa-step-chips span{font-size:12px;font-weight:700;color:var(--rs-ink);background:var(--rs-bg-soft);border:1px solid var(--rs-line);padding:5px 11px;border-radius:99px}
+.reiwa-step-result{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.reiwa-step-result .reiwa-step-result-r{background:var(--rs-ig-grad);color:#fff;font-weight:900;font-size:14.5px;padding:12px 18px;border-radius:12px;line-height:1.5}
+/* 事例 ページ内グラフ */
+.reiwa-step-case-graph{background:radial-gradient(120% 80% at 80% 0,rgba(214,41,118,.06),#fff 60%);padding:clamp(24px,3.5vw,40px)}
+.reiwa-step-grow{width:100%;max-width:380px;margin:0 auto}
+.reiwa-step-grow-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:26px}
+.reiwa-step-grow-title{font-size:13px;font-weight:900;color:var(--rs-gray)}
+.reiwa-step-grow-badge{display:inline-flex;align-items:center;gap:4px;background:var(--rs-ig-grad);color:#fff;font-weight:900;font-size:15px;padding:7px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(214,41,118,.4);transform:rotate(-2deg)}
+.reiwa-step-grow-bars{display:flex;align-items:flex-end;justify-content:center;gap:30px;height:250px}
+.reiwa-step-grow-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1;max-width:110px}
+.reiwa-step-grow-val{font-size:22px;font-weight:900;color:var(--rs-gray-light);margin-bottom:10px;white-space:nowrap;line-height:1}
+.reiwa-step-grow-val span{font-size:.5em}
+.reiwa-step-grow-val--after{font-size:clamp(40px,7vw,52px);color:transparent;background:var(--rs-ig-grad);-webkit-background-clip:text;background-clip:text}
+.reiwa-step-grow-bar{width:100%;border-radius:12px 12px 0 0;min-height:10px;transform-origin:bottom}
+.reiwa-step-grow-bar--before{background:#d4dae2}
+.reiwa-step-grow-bar--after{background:var(--rs-ig-grad);box-shadow:0 12px 28px rgba(214,41,118,.42)}
+.reiwa-step-grow-label{font-size:11.5px;font-weight:700;color:var(--rs-gray);text-align:center;margin-top:12px;line-height:1.4}
+.reiwa-step-grow-note{text-align:center;margin-top:20px;font-size:15px;font-weight:900;color:var(--rs-red)}
+.reiwa-step-reveal.is-visible .reiwa-step-grow-bar{animation:rsGrow 1s cubic-bezier(.2,.7,.2,1) both}
+.reiwa-step-reveal.is-visible .reiwa-step-grow-col:last-child .reiwa-step-grow-bar{animation-delay:.18s}
+@keyframes rsGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* 事例 Threadsプロフィールカード */
+.reiwa-step-case-threads{background:#0a0a0a;padding:clamp(22px,3vw,34px)}
+.reiwa-step-thread-card{width:100%;max-width:380px;margin:0 auto;color:#fff;text-align:left}
+.reiwa-step-thread-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.reiwa-step-thread-name{font-size:clamp(20px,2.6vw,24px);font-weight:900;line-height:1.3}
+.reiwa-step-thread-handle{font-size:14px;color:rgba(255,255,255,.55);margin-top:5px}
+.reiwa-step-thread-avatar{width:92px;height:92px;border-radius:50%;flex:0 0 auto;overflow:hidden;background:linear-gradient(135deg,#3a3a3a,#5a5a5a);position:relative}
+.reiwa-step-thread-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%}
+.reiwa-step-thread-bio{margin-top:18px;font-size:13.5px;line-height:1.85;color:rgba(255,255,255,.9)}
+.reiwa-step-thread-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.reiwa-step-thread-tags span{font-size:12px;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px}
+.reiwa-step-thread-foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.reiwa-step-thread-followers{font-size:13px;color:rgba(255,255,255,.55)}
+.reiwa-step-thread-badge{display:inline-block;margin-left:10px;font-size:11px;font-weight:900;color:#fff;background:var(--rs-ig-grad);padding:4px 11px;border-radius:999px;vertical-align:middle;box-shadow:0 4px 12px rgba(214,41,118,.4)}
+
+/* ---- 助成金 ---- */
+.reiwa-step-subsidy{background:linear-gradient(135deg,#fff,#fff7f8);border:1px solid #ffe0e6;border-radius:var(--rs-radius-lg);padding:clamp(30px,4vw,52px);text-align:center}
+.reiwa-step-subsidy .reiwa-step-lead{margin:22px auto 0}
+.reiwa-step-subsidy-notes{text-align:left;max-width:760px;margin:30px auto 0;background:#fff;border:1px solid var(--rs-line);border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:10px}
+.reiwa-step-subsidy-notes p{font-size:13px;color:var(--rs-gray);line-height:1.8}
+
+/* ---- 料金 ---- */
+.reiwa-step-pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;align-items:start}
+.reiwa-step-price{background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius-lg);padding:32px 28px;box-shadow:var(--rs-shadow-sm);display:flex;flex-direction:column;height:100%}
+.reiwa-step-price--feature{border:2px solid var(--rs-red);box-shadow:var(--rs-shadow);position:relative}
+.reiwa-step-price--feature::before{content:"おすすめ";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--rs-red);color:#fff;font-size:12px;font-weight:800;padding:5px 16px;border-radius:99px}
+.reiwa-step-price--campaign{border:2px solid var(--rs-red);box-shadow:var(--rs-shadow);position:relative}
+.reiwa-step-price--campaign::before{content:"先着10社限定 ｜ 半額キャンペーン";position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--rs-red);color:#fff;font-size:12px;font-weight:800;padding:5px 16px;border-radius:99px}
+.reiwa-step-price-original{font-size:17px;font-weight:700;color:var(--rs-gray-light);text-decoration:line-through;margin-top:4px}
+.reiwa-step-price-badge{display:inline-block;background:var(--rs-ig-grad);color:#fff;font-weight:800;font-size:12px;padding:4px 12px;border-radius:99px;margin-bottom:6px}
+.reiwa-step-price-name{font-size:16px;font-weight:900;color:var(--rs-black);min-height:48px;line-height:1.4}
+.reiwa-step-price-value{font-size:clamp(28px,4vw,38px);font-weight:900;color:var(--rs-black);margin:14px 0 4px;line-height:1.1}
+.reiwa-step-price-value .reiwa-step-tax{font-size:14px;font-weight:700;color:var(--rs-gray)}
+.reiwa-step-price-term{font-size:13.5px;color:var(--rs-red);font-weight:700;margin-bottom:18px}
+.reiwa-step-price-divider{height:1px;background:var(--rs-line);margin:6px 0 18px}
+.reiwa-step-feat{display:flex;flex-direction:column;gap:10px;flex:1}
+.reiwa-step-feat li{position:relative;padding-left:24px;font-size:13.5px;color:var(--rs-ink);line-height:1.6}
+.reiwa-step-feat li::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:var(--rs-red-soft)}
+.reiwa-step-feat li::after{content:"";position:absolute;left:4.5px;top:9px;width:5px;height:8px;border-right:2px solid var(--rs-red);border-bottom:2px solid var(--rs-red);transform:rotate(40deg)}
+.reiwa-step-price-note{margin-top:18px;font-size:12px;color:var(--rs-gray);background:var(--rs-bg-soft);border-radius:10px;padding:14px}
+.reiwa-step-price-note b{color:var(--rs-black)}
+.reiwa-step-meeting{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.reiwa-step-meeting .reiwa-step-meeting-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px dashed var(--rs-line);padding-bottom:10px}
+.reiwa-step-meeting .reiwa-step-meeting-lab{font-size:13px;color:var(--rs-ink);font-weight:600}
+.reiwa-step-meeting .reiwa-step-meeting-val{font-size:16px;font-weight:900;color:var(--rs-red);white-space:nowrap}
+.reiwa-step-countbox h4{font-size:12.5px;font-weight:900;margin:14px 0 8px}
+.reiwa-step-countbox--no h4{color:var(--rs-gray)}
+.reiwa-step-countbox--yes h4{color:var(--rs-red)}
+.reiwa-step-countbox ul{display:flex;flex-direction:column;gap:6px}
+.reiwa-step-countbox ul li{font-size:12.5px;color:var(--rs-ink);padding-left:18px;position:relative;line-height:1.6}
+.reiwa-step-countbox--no ul li::before{content:"–";position:absolute;left:0;color:var(--rs-gray-light);font-weight:900}
+.reiwa-step-countbox--yes ul li::before{content:"✓";position:absolute;left:0;color:var(--rs-red);font-weight:900}
+.reiwa-step-price-foot{font-size:12px;color:var(--rs-gray);margin-top:14px;line-height:1.7}
+.reiwa-step-price-opt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dashed var(--rs-line)}
+.reiwa-step-price-opt .o-name{font-size:13px;font-weight:700;color:var(--rs-ink)}
+.reiwa-step-price-opt .o-price{font-size:17px;font-weight:900;color:var(--rs-black);white-space:nowrap}
+.reiwa-step-price-meeting-line{margin-top:14px;font-size:13.5px;color:var(--rs-ink);background:var(--rs-red-soft);border-radius:10px;padding:11px 14px;text-align:center}
+.reiwa-step-price-meeting-line b{color:var(--rs-red);font-size:16px}
+.reiwa-step-price-initial{font-size:13px;font-weight:700;color:var(--rs-ink);background:var(--rs-bg-soft);border-radius:10px;padding:10px 14px;text-align:center;margin-top:10px}
+.reiwa-step-price-initial span{display:block;font-size:11px;font-weight:600;color:var(--rs-gray);margin-top:3px}
+.reiwa-step-price-initial--free{background:var(--rs-red-soft);color:var(--rs-red)}
+.reiwa-step-price-initial--free span{color:var(--rs-red-dark,#c10022)}
+/* 基本プラン（まるごと・大）*/
+.reiwa-step-mainplan{position:relative;overflow:hidden;display:grid;grid-template-columns:0.95fr 1.05fr;gap:clamp(24px,4vw,44px);align-items:center;background:#fff;border:2px solid var(--rs-red);border-radius:var(--rs-radius-lg);box-shadow:var(--rs-shadow-lg);padding:clamp(30px,4vw,48px);margin-top:44px}
+.reiwa-step-mainplan::before{content:"基本プラン｜いちばん人気";position:absolute;top:0;left:0;background:var(--rs-red);color:#fff;font-size:12.5px;font-weight:800;padding:7px 18px;border-radius:0 0 14px 0}
+.reiwa-step-mainplan-name{font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--rs-black);margin-top:14px}
+.reiwa-step-mainplan-sub{font-size:14px;color:var(--rs-gray);margin:8px 0 18px}
+.reiwa-step-mainplan-price{font-size:clamp(34px,5.5vw,50px);font-weight:900;color:var(--rs-red);line-height:1}
+.reiwa-step-mainplan-price span{font-size:16px;color:var(--rs-gray);font-weight:700}
+.reiwa-step-mainplan-meta{font-size:13.5px;font-weight:700;color:var(--rs-ink);background:var(--rs-red-soft);border-radius:10px;padding:11px 15px;margin-top:14px}
+.reiwa-step-mainplan-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.reiwa-step-mainplan-feat-h{font-size:13px;font-weight:900;color:var(--rs-gray);margin-bottom:14px}
+.reiwa-step-mainplan-feat .reiwa-step-feat{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.reiwa-step-mainplan-note{font-size:11.5px;color:var(--rs-gray-light);line-height:1.7;margin-top:16px}
+.reiwa-step-subplan-lead{text-align:center;font-weight:900;color:var(--rs-black);font-size:clamp(15px,2vw,18px);margin:50px 0 0}
+.reiwa-step-meeting-detail{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.reiwa-step-meeting-rates{background:#fff;border:1px solid var(--rs-line);border-radius:14px;padding:20px 22px}
+.reiwa-step-meeting-rates h4{font-size:14px;font-weight:900;color:var(--rs-black);margin-bottom:14px}
+
+/* ---- 採用手段の比較 ---- */
+.reiwa-step-compare{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;align-items:start}
+.reiwa-step-cmp{background:#fff;border:1px solid var(--rs-line);border-radius:var(--rs-radius-lg);padding:30px 26px;box-shadow:var(--rs-shadow-sm);height:100%}
+.reiwa-step-cmp--own{border:2px solid var(--rs-red);box-shadow:var(--rs-shadow);position:relative}
+.reiwa-step-cmp--own::before{content:"おすすめ";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--rs-red);color:#fff;font-size:12px;font-weight:800;padding:5px 16px;border-radius:99px}
+.reiwa-step-cmp-head{font-size:18px;font-weight:900;color:var(--rs-black);text-align:center;padding-bottom:16px;border-bottom:1px solid var(--rs-line);margin-bottom:18px}
+.reiwa-step-cmp--own .reiwa-step-cmp-head{color:var(--rs-red)}
+.reiwa-step-cmp-cost{font-size:14px;color:var(--rs-ink);line-height:1.6;margin-bottom:18px;background:var(--rs-bg-soft);border-radius:10px;padding:14px}
+.reiwa-step-cmp--own .reiwa-step-cmp-cost{background:var(--rs-red-soft)}
+.reiwa-step-cmp-cost b{font-size:15.5px;color:var(--rs-black)}
+.reiwa-step-cmp-cost span{display:block;font-size:12px;color:var(--rs-gray);margin-top:5px}
+.reiwa-step-cmp-list{display:flex;flex-direction:column;gap:12px}
+.reiwa-step-cmp-list li{position:relative;padding-left:28px;font-size:13.5px;color:var(--rs-ink);line-height:1.65}
+.reiwa-step-cmp-list li.is-ng::before{content:"✕";position:absolute;left:0;top:0;color:var(--rs-gray-light);font-weight:900;font-size:15px}
+.reiwa-step-cmp-list li.is-ok::before{content:"✓";position:absolute;left:0;top:0;color:var(--rs-red);font-weight:900;font-size:15px}
+.reiwa-step-compare-note{font-size:11.5px;color:var(--rs-gray-light);line-height:1.7;margin-top:18px;text-align:center}
+
+/* ---- おすすめ企業 ---- */
+.reiwa-step-reco{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:48px}
+.reiwa-step-reco-item{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--rs-line);border-radius:14px;padding:18px 22px;box-shadow:var(--rs-shadow-sm);transition:transform .15s,box-shadow .15s}
+.reiwa-step-reco-item:hover{transform:translateY(-3px);box-shadow:var(--rs-shadow)}
+.reiwa-step-reco-check{width:30px;height:30px;flex:0 0 auto;border-radius:9px;background:var(--rs-ig-grad);display:grid;place-items:center}
+.reiwa-step-reco-check::after{content:"";width:8px;height:13px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(40deg);margin-bottom:3px}
+.reiwa-step-reco-item span{font-size:15px;font-weight:700;color:var(--rs-ink);line-height:1.5}
+
+/* ---- FAQ ---- */
+.reiwa-step-faq{max-width:860px;margin:48px auto 0;display:flex;flex-direction:column;gap:14px}
+.reiwa-step-faq-item{background:#fff;border:1px solid var(--rs-line);border-radius:14px;overflow:hidden;transition:box-shadow .2s}
+.reiwa-step-faq-item.is-open{box-shadow:var(--rs-shadow)}
+.reiwa-step-faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:22px 24px}
+.reiwa-step-faq-q .reiwa-step-faq-mark{width:28px;height:28px;flex:0 0 auto;border-radius:8px;background:var(--rs-red);color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px}
+.reiwa-step-faq-q .reiwa-step-faq-qt{flex:1;font-size:16px;font-weight:700;color:var(--rs-black);line-height:1.5}
+.reiwa-step-faq-q .reiwa-step-faq-plus{width:20px;height:20px;flex:0 0 auto;position:relative}
+.reiwa-step-faq-q .reiwa-step-faq-plus::before,.reiwa-step-faq-q .reiwa-step-faq-plus::after{content:"";position:absolute;background:var(--rs-red);border-radius:2px;transition:transform .25s,opacity .25s}
+.reiwa-step-faq-q .reiwa-step-faq-plus::before{top:9px;left:0;width:20px;height:2px}
+.reiwa-step-faq-q .reiwa-step-faq-plus::after{top:0;left:9px;width:2px;height:20px}
+.reiwa-step-faq-item.is-open .reiwa-step-faq-plus::after{transform:rotate(90deg);opacity:0}
+.reiwa-step-faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.reiwa-step-faq-a .reiwa-step-faq-inner{padding:0 24px 24px 66px;color:var(--rs-gray);font-size:14.5px;line-height:1.9}
+
+/* ---- 最終CTA ---- */
+.reiwa-step-final{background:linear-gradient(120deg,var(--rs-red) 0%,var(--rs-red-dark) 30%,#d62976 70%,#962fbf 100%);color:#fff;text-align:center;padding:clamp(64px,9vw,110px) 0}
+.reiwa-step-final h2{font-size:clamp(24px,4vw,40px);font-weight:900;line-height:1.5;color:#fff}
+.reiwa-step-final p{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.92);margin:24px auto 0;max-width:680px}
+.reiwa-step-final-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.reiwa-step-formbox{max-width:560px;margin:34px auto 0;background:#fff;border-radius:var(--rs-radius-lg);padding:clamp(24px,4vw,40px);box-shadow:var(--rs-shadow-lg);text-align:left;color:var(--rs-ink)}
+
+/* 中間CTAバンド（グラデ・コンパクト版） */
+.reiwa-step-ctaband-section{padding:clamp(36px,5vw,56px) 0}
+.reiwa-step-ctaband{background:linear-gradient(120deg,var(--rs-red) 0%,var(--rs-red-dark) 35%,#d62976 75%,#962fbf 100%);border-radius:var(--rs-radius-lg);padding:clamp(30px,4vw,46px);text-align:center;box-shadow:0 14px 36px rgba(214,41,118,.28)}
+.reiwa-step-ctaband-text{font-size:clamp(18px,2.3vw,26px);font-weight:900;color:#fff;line-height:1.6;margin-bottom:24px}
+.reiwa-step-ctaband-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.reiwa-step-final .reiwa-step-final-sub{margin-top:22px;font-size:14px;color:rgba(255,255,255,.85);max-width:600px;margin-left:auto;margin-right:auto}
+
+/* ---- フッター ---- */
+.reiwa-step-footer{background:var(--rs-black);color:rgba(255,255,255,.6);padding:50px 0 120px;font-size:13px}
+.reiwa-step-footer .reiwa-step-brand{color:#fff;margin-bottom:14px}
+.reiwa-step-footer .reiwa-step-brand-mark{background:var(--rs-ig-grad)}
+.reiwa-step-footer-links{display:flex;flex-wrap:wrap;gap:18px;margin:18px 0}
+.reiwa-step-footer-links a{color:rgba(255,255,255,.65);font-size:13.5px}
+.reiwa-step-footer-links a:hover{color:#fff}
+.reiwa-step-company{margin:18px 0 2px;display:flex;flex-direction:column;gap:1px;max-width:680px}
+.reiwa-step-company>div{display:flex;gap:8px;align-items:baseline;line-height:1.7}
+.reiwa-step-company dt{color:rgba(255,255,255,.35);font-size:11.5px;font-weight:700;white-space:nowrap}
+.reiwa-step-company dd{color:rgba(255,255,255,.6);font-size:11.5px}
+.reiwa-step-copy{margin-top:18px;font-size:12px;color:rgba(255,255,255,.4)}
+
+/* ---- スマホ固定CTA ---- */
+.reiwa-step-mobile-cta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--rs-line);padding:10px 14px;gap:10px;box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.reiwa-step-mobile-cta .reiwa-step-btn{flex:1;padding:15px;font-size:15px}
+.reiwa-step-mobile-cta .reiwa-step-btn--ghost{flex:0 0 auto;padding:15px 18px}
+
+/* ---- フェードイン ---- */
+.reiwa-step-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reiwa-step-reveal.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reiwa-step-reveal{opacity:1;transform:none;transition:none}
+  .reiwa-step-bar-fill{transition:none}
+  .reiwa-step-reveal.is-visible .reiwa-step-grow-bar{animation:none}
+}
+
+/* =========================================================
+   レスポンシブ（タブレット）
+   ========================================================= */
+@media(max-width:980px){
+  .reiwa-step-hero-grid{grid-template-columns:1fr;gap:40px}
+  .reiwa-step-hero-visual{order:2}
+  .reiwa-step-split{grid-template-columns:1fr}
+  .reiwa-step-cards3{grid-template-columns:1fr}
+  .reiwa-step-overview{grid-template-columns:1fr;gap:30px}
+  .reiwa-step-ov:not(:last-child)::after{right:50%;top:auto;bottom:-28px;transform:translateX(50%) rotate(90deg)}
+  .reiwa-step-steps{grid-template-columns:1fr;gap:16px}
+  .reiwa-step-step-arrow{right:50%;top:auto;bottom:-13px;transform:translateX(50%) rotate(90deg)}
+  .reiwa-step-feeling{grid-template-columns:1fr}
+  .reiwa-step-feeling-photo{min-height:220px}
+  .reiwa-step-profile,.reiwa-step-voice{grid-template-columns:1fr}
+  .reiwa-step-profile-photo{min-height:240px}
+  .reiwa-step-history{grid-template-columns:repeat(3,1fr);gap:30px 16px}
+  .reiwa-step-history::before{display:none}
+  .reiwa-step-channels{grid-template-columns:1fr 1fr}
+  .reiwa-step-videos{grid-template-columns:1fr}
+  .reiwa-step-case{grid-template-columns:1fr}
+  .reiwa-step-case-img{border-right:none;border-bottom:1px solid var(--rs-line);min-height:200px}
+  .reiwa-step-pricing{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
+  .reiwa-step-compare{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
+  .reiwa-step-cmp--own{order:-1}
+  .reiwa-step-price--feature,.reiwa-step-price--campaign{order:-1}
+  .reiwa-step-mainplan{grid-template-columns:1fr;gap:24px}
+  .reiwa-step-mainplan-feat .reiwa-step-feat{grid-template-columns:1fr}
+  .reiwa-step-meeting-detail{grid-template-columns:1fr;gap:20px}
+  .reiwa-step-reco{grid-template-columns:1fr}
+  .reiwa-step-step-extra .reiwa-step-step-grid{grid-template-columns:1fr}
+}
+
+/* =========================================================
+   レスポンシブ（スマートフォン）
+   ========================================================= */
+@media(max-width:680px){
+  .reiwa-step-lp{font-size:15.5px}
+  .reiwa-step-nav{
+    position:fixed;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;
+    padding:8px 0;border-bottom:1px solid var(--rs-line);box-shadow:var(--rs-shadow);
+    transform:translateY(-130%);transition:transform .3s;
+  }
+  .reiwa-step-nav.is-open{transform:translateY(0)}
+  .reiwa-step-nav a{padding:14px 24px;border-bottom:1px solid var(--rs-line);font-size:15px}
+  .reiwa-step-nav .reiwa-step-btn{display:none}
+  .reiwa-step-hamburger{display:flex}
+  .reiwa-step-header-cta,.reiwa-step-header-ctas{display:none}
+  .reiwa-step-mobile-cta{display:flex}
+  .reiwa-step-design-list,.reiwa-step-problems{grid-template-columns:1fr}
+  .reiwa-step-history{grid-template-columns:repeat(2,1fr)}
+  .reiwa-step-channels{grid-template-columns:1fr}
+  .reiwa-step-ba{grid-template-columns:1fr;gap:10px}
+  .reiwa-step-ba-arrow{transform:rotate(90deg)}
+  .reiwa-step-wrap{padding:0 18px}
+  .reiwa-step-hero-cta .reiwa-step-btn{flex:1}
+  .reiwa-step-ctaband-btns{width:100%}
+  .reiwa-step-ctaband-btns .reiwa-step-btn{flex:1}
+  .reiwa-step-footer{padding-bottom:110px}
+}
