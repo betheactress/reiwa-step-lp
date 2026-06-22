@@ -160,3 +160,40 @@ ACFを有効化すると、固定ページ編集画面の下部に「**令和の
 | テンプレートが選べない | `page-reiwa-step.php` が子テーマ直下にあるか、`Template Name:` コメントが残っているか確認 |
 | 動画が出ない | `embed` 形式URLか、ACF/CONFIGに入力されているか確認 |
 | ACF欄が出ない | ACF有効化、`acf/init` フック、テンプレート割り当てを確認 |
+
+---
+
+## 付録：Salon Loop LP（サロン向け経営システム）
+
+同じ仕組みで、もう1枚のLP「**Salon Loop**」を追加できます。設置方法は本編と同じです。
+
+### 設置ファイル
+
+```
+wp-content/themes/（子テーマ）/
+├── page-salon-loop.php          ← このプロジェクトの page-salon-loop.php
+├── functions.php                ← functions-snippet.php の「Salon Loop LP 追加コード」も追記
+└── assets/
+    ├── css/salon-loop.css
+    ├── js/salon-loop.js
+    └── images/owner.jpg          ← サロンオーナー時代の代表写真
+```
+
+### 手順
+
+1. 上記4ファイルを子テーマへコピー（`owner.jpg` は管理画面のメディアからACFで指定してもOK）。
+2. `functions-snippet.php` 内の **「Salon Loop LP 追加コード」** ブロックを子テーマ `functions.php` の末尾に追記（reiwa-step 分とは別関数なので併存できます）。
+3. 固定ページを新規作成 → ページ属性のテンプレートで **「Salon Loop LP」** を選択 → スラッグ `salon-loop` などで公開。
+
+### ACFで編集できる項目（「Salon Loop LP 設定」）
+
+| 項目 | フィールド |
+|---|---|
+| 問い合わせ/相談フォームURL | sl_contact_url |
+| フォームのショートコード（CTAに直接埋め込み） | sl_contact_form_shortcode |
+| 買い切り価格 | sl_price（例: `99,900`） |
+| サロンオーナー時代の写真 | sl_owner_image（未指定なら `assets/images/owner.jpg`） |
+| 代表氏名 | sl_owner_name |
+| 運営会社名 / 住所 / メール | sl_company / sl_address / sl_email |
+
+> ACF未導入でも、テンプレートのデフォルト値（be the actress の情報・¥99,900）で正常表示されます。CTAは `sl_contact_url` を入れるまで `#`（リンク無効）です。

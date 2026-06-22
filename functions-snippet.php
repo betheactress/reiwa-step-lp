@@ -152,3 +152,74 @@ function reiwa_step_register_acf_fields() {
 	) );
 }
 add_action( 'acf/init', 'reiwa_step_register_acf_fields' );
+
+
+/* ============================================================
+ *  Salon Loop LP  -  追加コード
+ *  page-salon-loop.php（テンプレート名: Salon Loop LP）専用。
+ * ============================================================ */
+
+/** 1) CSS / JS の読み込み（Salon Loop LPのページでのみ） */
+function salon_loop_enqueue_assets() {
+	if ( ! is_page_template( 'page-salon-loop.php' ) ) {
+		return;
+	}
+
+	$theme_uri = trailingslashit( get_stylesheet_directory_uri() );
+	$theme_dir = trailingslashit( get_stylesheet_directory() );
+
+	// Google Fonts（Noto Sans JP + Noto Serif JP）
+	wp_enqueue_style(
+		'salon-loop-fonts',
+		'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap',
+		array(),
+		null
+	);
+
+	$css_path = $theme_dir . 'assets/css/salon-loop.css';
+	wp_enqueue_style(
+		'salon-loop',
+		$theme_uri . 'assets/css/salon-loop.css',
+		array( 'salon-loop-fonts' ),
+		file_exists( $css_path ) ? filemtime( $css_path ) : '1.0.0'
+	);
+
+	$js_path = $theme_dir . 'assets/js/salon-loop.js';
+	wp_enqueue_script(
+		'salon-loop',
+		$theme_uri . 'assets/js/salon-loop.js',
+		array(),
+		file_exists( $js_path ) ? filemtime( $js_path ) : '1.0.0',
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'salon_loop_enqueue_assets' );
+
+
+/** 2) 管理画面で編集する項目（ACF・有効時のみ） */
+function salon_loop_register_acf_fields() {
+	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+		return;
+	}
+
+	acf_add_local_field_group( array(
+		'key'    => 'group_salon_loop',
+		'title'  => 'Salon Loop LP 設定',
+		'fields' => array(
+			array( 'key' => 'field_sl_contact_url', 'label' => '問い合わせ/相談フォームURL', 'name' => 'sl_contact_url', 'type' => 'url', 'placeholder' => 'https://...' ),
+			array( 'key' => 'field_sl_contact_form_shortcode', 'label' => '問い合わせフォームのショートコード（例: [contact-form-7 id="123"]）', 'name' => 'sl_contact_form_shortcode', 'type' => 'text', 'instructions' => '入力すると、最終CTA内にフォームを直接埋め込みます。空欄なら、ボタンが上のフォームURLへ遷移します。' ),
+			array( 'key' => 'field_sl_price', 'label' => '買い切り価格（数字のみ／例: 99,900）', 'name' => 'sl_price', 'type' => 'text', 'default_value' => '99,900' ),
+			array( 'key' => 'field_sl_owner_image', 'label' => 'サロンオーナー時代の写真', 'name' => 'sl_owner_image', 'type' => 'image', 'return_format' => 'url', 'instructions' => '未指定なら assets/images/owner.jpg を表示します。' ),
+			array( 'key' => 'field_sl_owner_name', 'label' => '代表氏名', 'name' => 'sl_owner_name', 'type' => 'text', 'default_value' => '弘中 かぐら' ),
+			array( 'key' => 'field_sl_company', 'label' => '運営会社名', 'name' => 'sl_company', 'type' => 'text', 'default_value' => '株式会社 be the actress' ),
+			array( 'key' => 'field_sl_address', 'label' => '住所', 'name' => 'sl_address', 'type' => 'text', 'default_value' => '大阪市西区土佐堀2-1-3' ),
+			array( 'key' => 'field_sl_email', 'label' => 'メールアドレス', 'name' => 'sl_email', 'type' => 'text', 'default_value' => 'info@betheactress.com' ),
+		),
+		'location' => array(
+			array(
+				array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-salon-loop.php' ),
+			),
+		),
+	) );
+}
+add_action( 'acf/init', 'salon_loop_register_acf_fields' );

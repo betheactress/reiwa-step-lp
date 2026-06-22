@@ -1,0 +1,164 @@
+/* ============================================================
+   Salon Loop LP  -  専用スタイル
+   すべて .salon-loop 配下にスコープし、WordPressテーマと干渉しないようにしています。
+   ============================================================ */
+.salon-loop{
+  --bg:#FBF7F2; --bg2:#F3EADF; --bg3:#EFE7DD;
+  --ink:#3D2C24; --ink2:#5A4133; --muted:#7A6354; --soft:#8A6F58;
+  --gold:#C89B6A; --gold-d:#B0563E; --line:#E3D3BD; --card-line:#ECE0CF;
+  --white:#FFFFFF;
+  --serif:'Noto Serif JP',serif; --sans:'Noto Sans JP',sans-serif;
+  font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.9;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.salon-loop *{margin:0;padding:0;box-sizing:border-box}
+.salon-loop img{max-width:100%;display:block}
+.salon-loop a{color:inherit;text-decoration:none}
+.salon-loop .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+.salon-loop .narrow{max-width:760px}
+
+/* reveal */
+.salon-loop .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.salon-loop .reveal.in{opacity:1;transform:none}
+
+/* ===== header ===== */
+.salon-loop .sl-hd{position:sticky;top:0;left:0;right:0;z-index:50;background:rgba(251,247,242,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.salon-loop .hd-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.salon-loop .brand{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:1px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.salon-loop .brand .mk{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-d));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.salon-loop .hd-cta{display:inline-block;padding:10px 22px;border-radius:50px;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#fff;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(176,86,62,.3)}
+
+/* ===== hero ===== */
+.salon-loop .hero{position:relative;padding:80px 0 90px;background:linear-gradient(180deg,#FBF7F2 0%,#F3EADF 100%);overflow:hidden;text-align:center}
+.salon-loop .hero .ey{font-size:13px;letter-spacing:2px;color:var(--gold);margin-bottom:22px}
+.salon-loop .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,5.4vw,46px);line-height:1.55;color:var(--ink);letter-spacing:1px}
+.salon-loop .hero h1 .hl{color:var(--gold-d)}
+.salon-loop .hero .sub{margin-top:26px;font-size:clamp(14px,2.2vw,17px);color:var(--ink2);line-height:2}
+.salon-loop .hero-art{margin:46px auto 0;max-width:460px}
+.salon-loop .hero-badges{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.salon-loop .hbadge{background:var(--white);border:1px solid var(--line);border-radius:50px;padding:9px 20px;font-size:13px;color:var(--ink2);font-weight:500;box-shadow:0 4px 14px rgba(61,44,36,.06)}
+.salon-loop .hbadge b{color:var(--gold-d)}
+
+/* ===== section base ===== */
+.salon-loop section{padding:84px 0}
+.salon-loop .sec-ey{text-align:center;font-size:12px;letter-spacing:3px;color:var(--gold);margin-bottom:14px}
+.salon-loop .sec-ttl{text-align:center;font-family:var(--serif);font-weight:700;font-size:clamp(22px,4vw,32px);line-height:1.6;color:var(--ink);margin-bottom:18px}
+.salon-loop .sec-lead{text-align:center;font-size:15px;color:var(--ink2);line-height:2;max-width:680px;margin:0 auto}
+
+/* ===== story ===== */
+.salon-loop .story{background:var(--bg)}
+.salon-loop .story-card{background:var(--white);border:1px solid var(--card-line);border-radius:24px;padding:clamp(30px,5vw,56px);box-shadow:0 16px 50px rgba(61,44,36,.07)}
+.salon-loop .story p{font-size:15.5px;color:var(--ink);line-height:2.15;margin-bottom:22px}
+.salon-loop .story p:last-child{margin-bottom:0}
+.salon-loop .story strong{color:var(--gold-d)}
+.salon-loop .owner-fig{float:right;width:230px;margin:0 0 18px 28px;text-align:center}
+.salon-loop .owner-fig img{width:100%;border-radius:18px;box-shadow:0 14px 34px rgba(61,44,36,.16);object-fit:cover;aspect-ratio:5/6;background:var(--bg2)}
+.salon-loop .owner-fig figcaption{margin-top:10px;font-size:12px;color:var(--soft);letter-spacing:1px}
+
+/* ===== stat ===== */
+.salon-loop .stat-row{display:flex;gap:18px;flex-wrap:wrap;margin:32px 0}
+.salon-loop .stat{flex:1;min-width:170px;background:linear-gradient(135deg,#fff,#F6EEE2);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;align-items:center;gap:18px}
+.salon-loop .stat .num{font-family:var(--serif);font-weight:700;font-size:46px;color:var(--gold);line-height:1}
+.salon-loop .stat .lb{font-size:13px;color:var(--ink2);line-height:1.7}
+.salon-loop .stat .lb b{color:var(--ink);font-size:14px}
+
+/* ===== quote ===== */
+.salon-loop .quote{background:linear-gradient(135deg,var(--ink) 0%,#5A4133 100%);text-align:center}
+.salon-loop .quote h2{font-family:var(--serif);font-weight:700;color:var(--bg);font-size:clamp(24px,4.6vw,40px);line-height:1.7;letter-spacing:1px}
+.salon-loop .quote h2 .hl{color:var(--gold)}
+.salon-loop .quote .q-sub{margin-top:26px;color:#E8D5BC;font-size:15px;line-height:2}
+
+/* ===== problem ===== */
+.salon-loop .prob{background:var(--bg2)}
+.salon-loop .prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.salon-loop .pcard{background:var(--white);border:1px solid var(--card-line);border-radius:18px;padding:30px 26px;text-align:center}
+.salon-loop .pcard .ic{width:64px;height:64px;margin:0 auto 18px}
+.salon-loop .pcard h3{font-size:16px;color:var(--ink);margin-bottom:10px;font-weight:700}
+.salon-loop .pcard p{font-size:13px;color:var(--muted);line-height:1.85}
+
+/* ===== bridge ===== */
+.salon-loop .bridge{background:var(--bg)}
+.salon-loop .bridge-flow{display:flex;align-items:stretch;gap:0;margin-top:50px;flex-wrap:wrap;justify-content:center}
+.salon-loop .bnode{flex:1;min-width:200px;background:var(--white);border:1px solid var(--card-line);border-radius:18px;padding:30px 24px;text-align:center}
+.salon-loop .bnode .step{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:700;margin-bottom:12px}
+.salon-loop .bnode h3{font-size:17px;color:var(--ink);margin-bottom:10px}
+.salon-loop .bnode p{font-size:13px;color:var(--muted);line-height:1.8}
+.salon-loop .barrow{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:26px;padding:0 6px}
+.salon-loop .bnode.fin{background:linear-gradient(135deg,var(--gold),var(--gold-d));border:none}
+.salon-loop .bnode.fin .step{color:#FBEFE0}
+.salon-loop .bnode.fin h3,.salon-loop .bnode.fin p{color:#fff}
+
+/* ===== features ===== */
+.salon-loop .feat{background:var(--bg2)}
+.salon-loop .feat-list{margin-top:50px;display:flex;flex-direction:column;gap:22px}
+.salon-loop .fcard{display:flex;gap:26px;align-items:center;background:var(--white);border:1px solid var(--card-line);border-radius:20px;padding:30px 34px}
+.salon-loop .fcard:nth-child(even){flex-direction:row-reverse}
+.salon-loop .fcard .fic{flex:0 0 92px;width:92px;height:92px;background:var(--bg2);border-radius:18px;display:flex;align-items:center;justify-content:center}
+.salon-loop .fcard .ftxt{flex:1}
+.salon-loop .fcard h3{font-size:19px;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.salon-loop .fcard .tag{font-size:11px;background:var(--bg3);color:var(--gold-d);padding:3px 10px;border-radius:50px;font-weight:700}
+.salon-loop .fcard p{font-size:14px;color:var(--muted);line-height:1.9}
+/* 心臓部カード（自動リマインド）強調 */
+.salon-loop .fcard.is-core{position:relative;background:linear-gradient(135deg,#FFFFFF 0%,#FBF1E4 100%);border:1.5px solid var(--gold);box-shadow:0 16px 44px rgba(176,86,62,.16)}
+.salon-loop .fcard.is-core::before{content:"♥ CORE";position:absolute;top:-13px;left:28px;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#fff;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:5px 15px;border-radius:50px;box-shadow:0 5px 14px rgba(176,86,62,.32)}
+.salon-loop .feat-note{text-align:center;margin-top:30px;font-size:13px;color:var(--soft)}
+.salon-loop .feat-note b{color:var(--muted)}
+
+/* ===== price ===== */
+.salon-loop .price{background:var(--bg)}
+.salon-loop .price-card{max-width:560px;margin:46px auto 0;background:linear-gradient(135deg,var(--ink) 0%,#5A4133 100%);border-radius:28px;padding:clamp(36px,5vw,52px);text-align:center;box-shadow:0 20px 60px rgba(61,44,36,.25)}
+.salon-loop .price-card .cap{font-size:13px;letter-spacing:2px;color:#E8D5BC}
+.salon-loop .price-card .yen{margin-top:14px;color:#fff}
+.salon-loop .price-card .yen .s{font-size:22px;vertical-align:top;font-family:var(--serif)}
+.salon-loop .price-card .yen .n{font-family:var(--serif);font-weight:700;font-size:clamp(48px,11vw,68px);letter-spacing:1px}
+.salon-loop .price-card .note{margin-top:10px;font-size:13px;color:var(--gold)}
+.salon-loop .price-incl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.salon-loop .price-incl span{font-size:12px;color:#E8D5BC;border:1px solid rgba(232,213,188,.35);border-radius:50px;padding:6px 14px}
+.salon-loop .price-plus{max-width:560px;margin:18px auto 0;font-size:12.5px;color:var(--soft);text-align:center;line-height:1.9}
+
+/* ===== cta ===== */
+.salon-loop .cta{background:linear-gradient(180deg,#F3EADF 0%,#EFE7DD 100%);text-align:center}
+.salon-loop .cta h2{font-family:var(--serif);font-weight:700;font-size:clamp(22px,4vw,32px);color:var(--ink);line-height:1.7}
+.salon-loop .cta p{margin-top:22px;font-size:15px;color:var(--ink2);line-height:2.1}
+.salon-loop .cta-opts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.salon-loop .copt{flex:1;min-width:230px;max-width:300px;background:var(--white);border:1px solid var(--card-line);border-radius:18px;padding:28px 24px;text-align:center}
+.salon-loop .copt .ic{font-size:26px;margin-bottom:12px}
+.salon-loop .copt h3{font-size:16px;color:var(--ink);margin-bottom:8px}
+.salon-loop .copt p{margin-top:0;font-size:12.5px;color:var(--muted);line-height:1.8}
+.salon-loop .cta-btn{display:inline-block;margin-top:42px;padding:19px 56px;border-radius:50px;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#fff;font-weight:700;font-size:17px;letter-spacing:1px;box-shadow:0 10px 30px rgba(176,86,62,.35);transition:transform .2s}
+.salon-loop .cta-btn:hover{transform:translateY(-2px)}
+.salon-loop .cta-small{margin-top:14px;font-size:12px;color:var(--soft)}
+.salon-loop .cta-form{max-width:620px;margin:40px auto 0;background:var(--white);border:1px solid var(--card-line);border-radius:20px;padding:clamp(24px,4vw,40px);text-align:left}
+
+/* ===== faq ===== */
+.salon-loop .faq{background:var(--bg)}
+.salon-loop .faq-list{max-width:740px;margin:46px auto 0}
+.salon-loop .faq-item{background:var(--white);border:1px solid var(--card-line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.salon-loop .faq-q{padding:22px 26px;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none}
+.salon-loop .faq-q::-webkit-details-marker{display:none}
+.salon-loop .faq-q .pm{color:var(--gold);font-size:20px;transition:transform .25s;flex-shrink:0}
+.salon-loop details[open] .faq-q .pm{transform:rotate(45deg)}
+.salon-loop .faq-a{padding:0 26px 24px;font-size:14px;color:var(--muted);line-height:1.95}
+
+/* ===== footer ===== */
+.salon-loop .sl-ft{background:var(--ink);color:#E8D5BC;text-align:center;padding:48px 24px}
+.salon-loop .sl-ft .fb{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:1px;margin-bottom:14px}
+.salon-loop .sl-ft .fconcept{font-size:12px;color:#A8927E;letter-spacing:1px;margin:-6px 0 16px}
+.salon-loop .sl-ft .fi{font-size:12px;color:#A8927E;line-height:2}
+.salon-loop .sl-ft .cp{font-size:11px;color:#7A6354;margin-top:24px}
+
+/* ===== sticky mobile cta ===== */
+.salon-loop .sticky{display:none}
+
+@media(max-width:880px){
+  .salon-loop .prob-grid{grid-template-columns:1fr}
+  .salon-loop .fcard,.salon-loop .fcard:nth-child(even){flex-direction:column;text-align:center;gap:18px}
+  .salon-loop .fcard h3{justify-content:center}
+  .salon-loop .barrow{transform:rotate(90deg);padding:8px 0}
+  .salon-loop .hd-cta{display:none}
+  .salon-loop .sticky{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;padding:12px 16px;background:rgba(251,247,242,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .salon-loop .sticky a{flex:1;text-align:center;padding:15px;border-radius:50px;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(176,86,62,.3)}
+}
+@media(max-width:600px){
+  .salon-loop .owner-fig{float:none;width:200px;margin:0 auto 22px}
+}
